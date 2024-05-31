@@ -2,6 +2,8 @@
 
 The Scantronic 9940 and 9941 are wired keypads originally designed to work with the Scantronic 9853, 9851, 9752, 9751 and 9651 alarm system control units. The only difference is that the 9940 keypad has a proximity tag reader coil fitted inside the case, the 9941 does not.
 
+![005000369](https://github.com/AndySymons/Scantronic-9940-Keypad/assets/14819812/1eecd1fe-11e8-4be0-871a-f0ff1330f110)
+
 ## The Scantronic 9940 and 9941 Keypad features 
 The Scantronic 9940 and 9941 both have: 
 - A 16-character by 2-line backlit LCD display
@@ -10,6 +12,8 @@ The Scantronic 9940 and 9941 both have:
 - Three LED lights to the left of the display, with exclamation, spanner, and wavy line icons  
 - A 12-key numeric keypad with numbers 0 to 9 plus Tick and Cross buttons 
 - A tamper detection microswitch on the back 
+
+Dimensions 115 x 115 x 24 mm (with the flap closed)
 
 ## Project design aims
 
