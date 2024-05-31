@@ -14,11 +14,14 @@ The Scantronic 9940 and 9941 both have:
 ## Project design aims
 
 The purpose of this project is to make Scantronic 9940 and 9941 usable in Home Assistant with the aid of ESPHome. The keypad could be used stand-alone by connecting it to an ESP32 or ESP8266 processor with ESPHome installed, and connecting to Home Assistant via WiFi or Ethernet. 
-In my case, I am integrating it into a project to replace a Scantronic 9651 alarm control board with an ESPHome board that provides and interface to all existing inputs (wired sensors and tamper circuits) and outputs (for alarms etc).   
+In my case, I am integrating it into a project to replace a Scantronic 9651 alarm control board with an ESPHome board that provides and interface to all existing inputs (wired sensors and tamper circuits) and outputs (for alarms etc).
+
+There is no schematic available, so the first phase of this project is reverse-engineering a sample 9940 keypad connected to a 9651 alarm controller bought on eBay.
 
 #### Requirements
 1. The keypad should present to Home Assistant in a way compatible with the inbuilt Alarm control system, or with Alarmo. 
 2. The LCD display should present to Home Assistant as a standard Display component 
+2. The tag reader should present to Home Assistant in a standard way, for use with tag Manager (9940 only) 
 3. Any remaining features should present to Home Assistant as entities in the standard domains, such as binary_sensor, switch or light.
 
 #### Expected deliverables 
