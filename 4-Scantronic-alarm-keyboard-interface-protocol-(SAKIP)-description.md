@@ -1,5 +1,3 @@
-# Scantronic alarm keyboard interface protocol (SAKIP) description
-
 I do not know the Scantronic name for this protocol, but I have dubbed it SAKIP (Scantronic alarm keyboard interface protocol). 
 
 This description was largely derived by reverse-engineering a sample 9940 connected to a sample 9651 alarm system, using a Tektronic TDS 1001 two-channel digital storage oscilloscope, a generic 8-channel logic anaylzer (only four used) connected with [my own intercept circuit](https://github.com/AndySymons/KELLY-Scantronic-994x-Keypad/wiki/Bus-intercept-hardware-and-logic-analyzer-connection, and SigRok PulseView software running on an Apple iMac. 
