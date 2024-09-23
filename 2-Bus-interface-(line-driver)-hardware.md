@@ -1,10 +1,19 @@
 ## Bus interface chip options considered
-The initial inspection indicates that I will need a bus interface to convert between 3V3 logic levels and the 12-15V required for the long line. 
-there are several around, but the one that best meets the present need is the **P82B96 dual bus interface**. One chip has two channels (clock and data) with both directions (Tx and Rx). It works up to 18V and down to 2V. The oututs are open-collector, so can be pulled up to any voltage within the permitted range.
-To prevent an output being fed back as an input, and thus locking the bus, non-standard logic levels are used. In brief, the output low level at Sx or Sy is higher than the input low level -- so an output from the chip is not seen as an input, though it will be recognised by 3V3 processors. For full details see the [datasheet](https://www.ti.com/lit/ds/symlink/p82b96.pdf?ts=1726919386924&ref_url=https%253A%252F%252Fwww.google.com%252F).  
+The initial inspection indicates that I will need a bus interface to convert between 3V3 logic levels and the 12-15V required for the long line. There are several around!
+
+I note that user **Little Chef** has proposed [a solution using the **MCP2003** chip](https://github.com/little-chef/ScantronicAlarmRemoteControl/blob/main/docs/Schematics.md) though this is not confirmed tested at the time of writing (23 Sep 24).
+
+I considered other alternatives, mostly designed for I2C, such as the [**P82B715 I2C Bus Extender**](https://www.ti.com/lit/ds/symlink/p82b715.pdf?ts=1727091839291&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FP82B715%252Fpart-details%252FP82B715DR).    
+
+Based on apparent suitability for the Scantronic situation, availability and price, my choice is the [**P82B96 dual bus interface**](https://www.ti.com/lit/ds/symlink/p82b96.pdf?ts=1726919386924&ref_url=https%253A%252F%252Fwww.google.com%252F). One chip has two channels (clock and data) with both directions (Tx and Rx). It works up to 18V and down to 2V. The outputs are open-collector, so can be pulled up to any voltage within the permitted range.
+To prevent an output being fed back as an input, and thus locking the bus, non-standard logic levels are used. In brief, the output low level at Sx or Sy is higher than the input low level -- so an output from the chip is not seen as an input, though it will be recognised by 3V3 processors. 
 
 ## Prototype bus interfaces 
 I built two experimental line drivers with P82B96 bus interface chips, both based on the [Philips application note AN460](https://www.mikrocontroller.net/attachment/13528/AN460_P82B96.pdf).
+
+Either bus interface  circuit can be used in the final solution -- I will make up my mind after playing with them for a while. 
+The optocoupler solution appears more robust, but takes up more board space and decoupling is not really necessary because the keypad is powered by the controller, so Vcc and Ground are shared anyway.
+
 
 ### 1 Simple version
 The first is a simple version with only clamping and flyback diodes added. 
@@ -36,8 +45,7 @@ For optocouplers I used four PC817s (in one 16-pin DIP socket). These are adequa
 
 ![KELLY](https://github.com/user-attachments/assets/977f0181-25e2-4ec7-9935-31a9c2f2fc13)
 
-Either bus interface  circuit can be used in the final solution -- I will make up my mind after playing with them for a while. 
-The optocoupler solution appears more robust, but takes up more board space and decoupling is not necessary because the keypad is powered by the controller, so Vcc and Ground are shared anyway.
+
 
 
 
