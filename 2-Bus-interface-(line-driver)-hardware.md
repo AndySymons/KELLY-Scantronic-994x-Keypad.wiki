@@ -1,5 +1,3 @@
-# Bus interface (line driver) hardware
-
 ## Bus interface chip options considered
 The initial inspection indicates that I will need a bus interface to convert between 3V3 logic levels and the 12-15V required for the long line. 
 there are several around, but the one that best meets the present need is the **P82B96 dual bus interface**. One chip has two channels (clock and data) with both directions (Tx and Rx). It works up to 18V and down to 2V. The oututs are open-collector, so can be pulled up to any voltage within the permitted range.
