@@ -1,5 +1,3 @@
-# Foreseen project products and current status 
-
 Status at: 23 September 2024 
 
 
