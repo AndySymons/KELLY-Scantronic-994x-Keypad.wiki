@@ -1,7 +1,5 @@
 Derived by reverse-engineering a sample 9940 
 
-I structure this page according to the OSI model 
-
 ## The physical layer
 
 The keypad is connected to the controller with four alarm wires, two for power and two for data. 
@@ -25,32 +23,19 @@ Analysis with a two-channel storage display oscilloscope confirms that it is sim
 2. After three bytes, the clock and data lines go high 
 
 ## The data link layer
-(to be confirmed)
-The controller sends a packet of three bytes to the keypad, presumed to be 
-- the keypad address (0-3) 
-- the number of the register to be read or written 
-- for writing: the new content of the register; for reading: the present content of the register 
+Data is sent in packages with 
+1. address byte
+1. data bytes 
+1. checksum 
+
+Further details to follow
+
+## Messages 
+To be defined
 
 
-## The network layer
-Trivial. Up to four keypads are identified by matching the address set by jumpers on the back of the keypad to the address in the messages received from or sent to the controller.  
 
-## The transport layer
-The 'transport' in this case is from ESPHome to Home Assistant, so will consist of standard ESPHome entities. 
- 
-## The session layer
-There is one continuous session, represented by the state of the device held in the Home Assistant integration (t.b.d.)
-
-## The presentation layer
-Presentation will be in ways compatible with existing Home Assistant concepts and integrations 
-- LCD Display
-- Alarm Keypad 
-- Tag Reader    
-- As a Device with entities and attributes  
-
-## The application layer
-The Home Assistant configuration user can interact with the keypad through the existing integrations or add-ons, such as Alarmo, LCD Display and Tag Reader or the Device entities. 
-The user can write custom Home Assistant Automations in the usual way. 
-
+---
+If you find any of the ideas in this repository useful, please [Buy Me a Coffee](https://buymeacoffee.com/andysymons)
 
 
