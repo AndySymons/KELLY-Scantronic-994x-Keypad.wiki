@@ -36,14 +36,14 @@ A message consists of a variable number of 8-bit frames. The maximum length is n
 
 #### Transmission from controller to peripheral
 1. START: The controller initiates a transmission by holding the data line low for 5ms (presumably after checking that the bus is not already in use). 
-2. CLOCK: The controller then clocks eight 0.5ms pulses (2KHz). The clock is always provided by the controller, never the peripheral.  
+2. CLOCK: The controller then clocks eight 0.5ms pulses (2KHz).  
 2. DATA: The peripheral transmits an 8-bit frame of data MSB first (assumed, t.b.c.) by setting the data line level low=0 or high=1 (assumed, t.b.c.) for each clock pulse. Unlike I2C, there is no ACK bit 
 2. NEXT FRAME: After a frame, the clock line is high. To indicate that there is another frame, the initiator takes the data line low after 1ms. After 0.25ms the controller then clocks the next frame as above.
 2. STOP: the clock line is high after any frame. If the data line stays high for more than 1ms then the transmission package is complete. 
 
 #### Transmission from peripheral to controller
 1. START: The peripheral initiates a transmission in the same way as the controller - by holding the data line low for 5ms. 
-2. CLOCK: The _controller_ (not the peripheral) clocks eight 0.5ms pulses (2KHz). The clock is always provided by the controller, never the peripheral.  
+2. CLOCK: The _controller_ clocks eight 0.5ms pulses (2KHz). The clock is always provided by the controller, never the peripheral.  
 2. An 8-bit frame of data is transmitted MSB first (assumed, t.b.c.) by setting the data line for each clock high pulse. The bits are low = 0 and high = 1 (assumed, t.b.c.)
 2. NEXT FRAME: After any frame, the clock line is high. To indicate that there is another frame, the peripheral takes the data line low after 1ms. After 0.25ms the controller then clocks the next frame as above.
 2. END OF MESSAGE: the clock line is high after any frame. If the data line stays high for more than 1ms then the message  is complete. 
