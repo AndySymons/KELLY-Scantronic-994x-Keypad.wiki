@@ -102,30 +102,50 @@ You should get the help file. That proves the the app is installed correctly.
 
 ## A suggested Protocol Decoder development set up 
 
-#### Folder structure 
+### Folder structure 
 
-You can of course put your development files wherever you like. I found the following convenient. 
+You can of course put your development files wherever you like, but I found the following convenient: 
+
 1. In my home folder (next to _Sigrok_) I created a test environment folder called in my case _SAKIP-testenv_. (SAKIP is the name of the protocal for which I am developing a decoder). 
+
 2. Within that folder I have subfolders 
      - input-data : for sample data files that will be input to the decoder 
      - output-data : for data created by the decoder 
-     - decoders : to emulate the real decoders file. 
+     - decoders : for your development code; emulating the _decoders_ file in the production system  
+
 3. Within _decoders_, create a subfolder with the nae of your protocol -- in my case _sakip_. 
-4. Within that directory put the files ___init__.py_ and _pd.py_ for your new decoder (as discussed above). 
+
+4. Within that directory put the files **__init__.py** and **pd.py** for your new decoder (as discussed above). 
+
 5. I have further folders for notes, previous versions and so on. 
 
-#### Preparing to run the first test 
+### Preparing to run the first _sigrok-cli_ test 
+
 1. Sample some data using PulseView, then save it as a binary file into your _input_data_ folder with a suitable name, e.g. _sample1_. (By default PulseView does not add en extension but you can if you like).  
-2. In the terminal CLI navigate to your _testenv_ folder. Then try the following command to check you can read the input file 
-`$ sigrok-cli -i input-data(sample1 -I binary ` 
-3. If that is successful, we can try the new decoder. First we have to tell _sigrok-cli_ where it is: in the CLI, set the decoder environment variable to the path name of your test environment _decoders_ folder, in my case:    
-`$ export SIGROKDECODER_DIR=/home/andrewsymons/SAKIP-testenv/decoders`
+
+2. In the terminal CLI navigate to your _xxx-testenv_ folder. Then try the following command to check you can read the input file 
+```
+     $ sigrok-cli -i input-data/sample1 -I binary
+``` 
+     The output is a long binary listing in the terminal. 
+
+3. If that is successful, we can try the new decoder. First we have to tell _sigrok-cli_ where it is: in the CLI, set the decoder environment variable to the path name of your test environment _decoders_ folder, in my case:
+```
+     $ export SIGROKDECODER_DIR=/home/andrewsymons/SAKIP-testenv/decoders
+```
+
 4. Now try adding the name of your decoder to the sigrok-cli call; in my case:
-`$ sigrok-cli -i input-data(sample1 -I binary -P sakip` 
-5. The output ıs sent by default to the terminal. If you want to save it add an output file specifier 
-`$ sigrok-cli -i input-data(sample1 -I binary -P sakip -o output-data/sample1_out` 
+```
+     $ sigrok-cli -i input-data/sample1 -I binary -P sakip
+```
+
+5. The output ıs sent by default to the terminal. If you want to save it, add an output file specifier to the command
+```
+     $ sigrok-cli -i input-data/sample1 -I binary -P sakip -o output-data/sample1_out
+``` 
    
-The full set of sigrok-cii commands is available via the CLI with `$ sigrok-cli -h` or on the [Sigrok-CLI](https://sigrok.org/wiki/Sigrok-cli) page in the section 'Manpage' (which has to be expanded to view).     
+The full set of **sigrok-cli** commands is available via the CLI with `$ sigrok-cli -h` or on the [Sigrok-CLI](https://sigrok.org/wiki/Sigrok-cli) page in the section 'Manpage' (which has to be expanded to view).
+
 
 --- 
 If you find the ideas in this repository useful, please [Buy Me a Coffee](https://buymeacoffee.com/andysymons)
