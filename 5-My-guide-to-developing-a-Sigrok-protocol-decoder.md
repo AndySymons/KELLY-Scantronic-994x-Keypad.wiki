@@ -160,5 +160,3 @@ The full set of **sigrok-cli** commands is can be listed via the CLI with `$ sig
 -- More to follow as I gain experience -- 
 
 
---- 
-If you find the ideas in this repository useful, please [Buy Me a Coffee](https://buymeacoffee.com/andysymons)
